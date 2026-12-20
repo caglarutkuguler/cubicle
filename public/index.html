@@ -1181,9 +1181,9 @@
   // Building mode (?building=on): one floor per project, stacked, with a lift shaft on the right.
   // A floor is the original room (12 desks, 12 lounge spots); agents stay on their own floor and
   // arrive by the lift. Desk and lounge indices of floor f are f*12 .. f*12+11.
-  const FH = 13 * T, SHAFT = 2 * T, PER_FLOOR = 12;
+  const FH = 13 * T, SHAFT = 2 * T, PER_FLOOR = 12, SKY = 26, GROUND = 10;      // the sky above the roof and the pavement below
   let FLOORS = [], FLOORKEYS = [], buildKey = '';
-  const floorY = (f) => (FLOORS.length - 1 - f) * FH;      // the first floor is at the bottom
+  const floorY = (f) => SKY + (FLOORS.length - 1 - f) * FH;      // the first floor is at the bottom
   function buildingWanted() {
     try { return settings.building === 'on'; } catch (_) { return false; }
   }
@@ -1216,7 +1216,7 @@
       for (const [x, y] of BASE_DESKS) { const d = [x, y + dy]; d.base = [x, y]; DESKS.push(d); }
       for (const [x, y] of BASE_LOUNGE) LOUNGE.push([x, y + dy]);
     }
-    CW = BASE_CW + SHAFT; CH = FLOORS.length * FH;
+    CW = BASE_CW + SHAFT; CH = SKY + FLOORS.length * FH + GROUND;
     walk = null; queueKey = '';
     resizeCanvas();
   }
@@ -2881,7 +2881,7 @@
   }
   // a random free spot on the floor (not in a wall, desk or piece of furniture)
   let petFloor = null;
-  const bandOf = (y) => Math.max(0, Math.min(FLOORS.length - 1, Math.floor(y / FH)));
+  const bandOf = (y) => Math.max(0, Math.min(FLOORS.length - 1, Math.floor((y - SKY) / FH)));
   function petSpot(p) {
     const w = walkGrid();
     if (!petFloor || petFloor.key !== w.key) {
@@ -2893,7 +2893,7 @@
       petFloor = { key: w.key, cells, cols: w.cols };
     }
     let cells = petFloor.cells;
-    if (FLOORS.length && p) { const b = bandOf(p.y), own = cells.filter((i) => ((i / petFloor.cols) | 0) * CELL < (b + 1) * FH && ((i / petFloor.cols) | 0) * CELL >= b * FH && (i % petFloor.cols) * CELL < BASE_CW); if (own.length) cells = own; }
+    if (FLOORS.length && p) { const b = bandOf(p.y), own = cells.filter((i) => ((i / petFloor.cols) | 0) * CELL < SKY + (b + 1) * FH && ((i / petFloor.cols) | 0) * CELL >= SKY + b * FH && (i % petFloor.cols) * CELL < BASE_CW); if (own.length) cells = own; }
     const i = cells.length ? pick(cells) : 0;
     return [(i % petFloor.cols) * CELL + CELL / 2, ((i / petFloor.cols) | 0) * CELL + CELL / 2 + 2];
   }
@@ -3766,6 +3766,30 @@
   }
   // A floor of the building, in the floor's own coordinates: the lift shaft on the right (doors
   // open while somebody of the floor stands at them) and the plaque with the project's name.
+  // The outside of the building: the sky by the real hour (sun by day, moon and stars by night), the
+  // company on the roof, the pavement with a mat at the lift's door.
+  function drawOutside(now, hr) {
+    const h = hr + new Date().getMinutes() / 60, day = h >= 7 && h < 20, dusk = (h >= 6 && h < 7.5) || (h >= 18.5 && h < 20);
+    rect(day ? (dusk ? '#f2a56b' : '#8fc8f0') : '#10162b', 0, 0, CW, SKY);
+    if (day) {
+      const k = (h - 7) / 13;
+      rect('#ffe28a', 14 + k * (CW - 40), 14 - Math.sin(k * Math.PI) * 9, 7, 7);
+      for (const [cx, cy, cw] of [[0.15, 6, 26], [0.55, 11, 20], [0.85, 4, 24]]) { const x = ((cx * CW + now * 1.5) % (CW + 40)) - 20; rect('#ffffff', x, cy, cw, 5); rect('#ffffff', x + 5, cy - 3, cw - 12, 3); }
+    } else {
+      for (let i = 0; i < 26; i++) rect(i % 5 ? '#c9d3f5' : '#ffffff', (i * 53 + 11) % CW, (i * 29 + 3) % (SKY - 4), 1, 1);
+      rect('#f4f1de', CW - 46, 6, 8, 8); rect('#10162b', CW - 43, 5, 7, 7);
+    }
+    rect('#262a38', 0, SKY - 3, CW, 3);                                                                   // the roof edge
+    if (officeName) {
+      g.save(); g.font = 'bold 9px sans-serif'; g.textBaseline = 'middle';
+      const txt = String(officeName).slice(0, 28), w = Math.ceil(g.measureText(txt).width) + 10;
+      rect('#1d2030', 6, SKY - 17, w, 14); rect('#ffe28a', 6, SKY - 17, 2, 14);
+      g.fillStyle = '#ffe28a'; g.fillText(txt, 12, SKY - 9.5); g.restore();
+    }
+    const gy = CH - GROUND;
+    rect('#3a3f4f', 0, gy, CW, GROUND); rect('#4a5064', 0, gy, CW, 2);
+    rect('#8d96ab', BASE_CW + 3, gy + 2, SHAFT - 6, 3);                                                   // the mat at the door
+  }
   const liftOpen = [];
   function drawFloor(f, dt) {
     const x0 = BASE_CW, fl = FLOORS[f];
@@ -3781,7 +3805,11 @@
     const gap = Math.round(o * (dw / 2 - 1));
     rect('#6d778e', dx, dy, dw / 2 - gap, dh); rect('#6d778e', dx + dw / 2 + gap, dy, dw / 2 - gap, dh);
     rect('#59627a', dx + dw / 2 - gap - 1, dy, 1, dh);
-    rect('#ffe28a', x0 + SHAFT / 2 - 2, dy - 9, 4, 3);                                                  // the lamp above the door
+    // the lamp above the door shows the floor at a glance: red (blinking) for an error, amber for a raised hand, green while somebody works
+    let err = false, wait = false, work = false;
+    for (const s of sprites.values()) if (s.floor === f && !s.leaving) { if (s.status === 'error') err = true; else if (s.status === 'waiting') wait = true; else if (s.status === 'running') work = true; }
+    const blink = Math.floor(performance.now() / 400) % 2 === 0;
+    rect(err ? (blink ? '#ff5c5c' : '#8a2f2f') : wait ? '#ffb84a' : work ? '#6ee7a0' : '#5b6378', x0 + SHAFT / 2 - 3, dy - 10, 6, 4);
     rect('#1a1c27', x0, FH - 3, SHAFT, 3);
     // plaque: the project's name by the left wall
     const name = (fl.label || '') + (fl.part > 1 ? ` ${fl.part}` : '');
@@ -3807,6 +3835,7 @@
       anyError: [...sprites.values()].some((s) => s.status === 'error') };
     const building = FLOORS.length > 0, cF = building ? { ...c, CH: FH } : c;
     const list = [];
+    if (building) drawOutside(now, hr);
     if (building) {
       // One copy of the room per floor, each with its lift; the props of every floor sort with the people.
       for (let f = 0; f < FLOORS.length; f++) {
