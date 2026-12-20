@@ -389,6 +389,7 @@
       layout: 'Layout', layoutAuto: 'Automatic (fit the page)', layoutSide: 'Office and cards side by side', layoutStack: 'Cards below the office',
       openPaperclip: 'Open Paperclip in its own tab', kpiTitle: 'Progress of the tasks you gave', kpi: 'Tasks you gave', kpiOpen: 'Open', kpiAvg: 'Average progress', kpiDone7: 'Done in 7 days', kpiLead: 'Typical time to finish', kpiBlocked: 'Waiting on other tasks',
       waitsOn1: (id) => `waiting for ${id}`, waitsOnN: (n, id) => `waiting for ${n} tasks (${id}…)`, waitsSubs: (n) => `waiting for ${n} subtasks`, waitsYou: 'waiting for you', stalled: (n) => `${n} stalled`,
+      sBuilding: 'Building: a floor per project', buildingNote: 'Each project’s agents work on their own floor and come and go by the lift. Experimental.',
       sView: 'View', sAlerts: 'Alerts', sMore: 'More', sCopy: 'Copy link', sLogo: 'Logo…', sNoLogo: 'Remove logo', sExport: 'Export looks', sImport: 'Import looks…', sRecord: 'Record 30 s', sPets: "Pets", petsNote: "Animals that wander the office. Click one to say hello.", petName: {"cat": "Cat", "dog": "Dog", "rabbit": "Rabbit", "robot": "Robot vacuum"}, petSay: {"cat": "Meow!", "dog": "Woof!", "rabbit": "♥", "robot": "Beep boop"}, sVoice: 'Voice (agents speak)', voiceNote: 'The browser reads out what happens, in each agent’s own voice. Free and built into the browser; nothing is sent anywhere by Cubicle. Some browsers need one click on the page first.', voiceKinds: { wait: 'Needs me', start: 'Starts work', done: 'Work done', err: 'Errors', chat: 'Chats' }, voicePick: 'Speaking voice', voiceAuto: 'Automatic (one per agent)', voiceNone: 'This browser has no voice for this language. Edge has natural voices for it; on Windows, a language pack adds one.', voiceOn: 'Voice is on.',
       say: { wait: (n, w) => `${n} needs you${w ? ': ' + w : ''}.`, start: (n, w) => `${n} is starting work${w ? ': ' + w : ''}.`, done: (n, w) => `${n} finished${w ? ': ' + w : ''}.`, err: (n, w) => `${n} ran into an error${w ? ': ' + w : ''}.` },
       voiceSex: "Voice", voiceSexAuto: "As drawn", female: "Female", male: "Male", voiceSexMode: "Women / men", voiceSexLook: "As the office draws them", voiceSexMix: "Mixed (every other agent)", voiceSexF: "Everyone a woman", voiceSexM: "Everyone a man", voiceF: "Woman's voice", voiceM: "Man's voice", voiceNoF: "This browser has no woman’s voice for this language, so women speak with the same voice (some browsers raise its pitch, Chrome on Windows does not). Microsoft Edge has natural women’s voices (Turkish: Emel).", openEdge: "Open in Edge", voiceNoM: "This browser has no man’s voice for this language, so men speak with the woman’s voice pitched down. Microsoft Edge has natural men’s voices (Turkish: Ahmet).", voiceTry: "Try", voiceTryF: "Hello, this is a woman’s voice.", voiceTryM: "Hello, this is a man’s voice.", sHuman: 'Your desk', sNotify: 'Desktop notification',
@@ -498,6 +499,7 @@
       layout: 'Yerleşim', layoutAuto: 'Otomatik (sayfaya sığdır)', layoutSide: 'Ofis ve kartlar yan yana', layoutStack: 'Kartlar ofisin altında',
       openPaperclip: 'Paperclip’i kendi sekmesinde aç', kpiTitle: 'Verdiğiniz görevlerin ilerlemesi', kpi: 'Verdiğiniz görevler', kpiOpen: 'Açık', kpiAvg: 'Ortalama ilerleme', kpiDone7: '7 günde biten', kpiLead: 'Tipik bitirme süresi', kpiBlocked: 'Başka görevi bekleyen',
       waitsOn1: (id) => `başka bir görevi bekliyor (${id})`, waitsOnN: (n, id) => `${n} görevin bitmesini bekliyor (${id}…)`, waitsSubs: (n) => `${n} alt görevin bitmesini bekliyor`, waitsYou: 'sizi bekliyor', stalled: (n) => `${n} tanesi takıldı`,
+      sBuilding: 'Bina: her proje bir kat', buildingNote: 'Her projenin ajanları kendi katında çalışır; asansörle girip çıkar. Deneysel.',
       sView: 'Görünüm', sAlerts: 'Uyarılar', sMore: 'Diğer', sCopy: 'Link kopyala', sLogo: 'Logo…', sNoLogo: 'Logoyu kaldır', sExport: 'Dışa aktar', sImport: 'İçe aktar…', sRecord: '30 sn video', sPets: "Evcil hayvan", petsNote: "Ofiste dolaşan hayvanlar. Selam vermek için üstüne tıklayın.", petName: {"cat": "Kedi", "dog": "Köpek", "rabbit": "Tavşan", "robot": "Robot süpürge"}, petSay: {"cat": "Miyav!", "dog": "Hav hav!", "rabbit": "♥", "robot": "Bip bop"}, sVoice: 'Seslendirme (ajanlar konuşsun)', voiceNote: 'Tarayıcı olanları her ajanın kendi sesiyle okur. Ücretsizdir, tarayıcıda yerleşiktir; Cubicle hiçbir yere bir şey göndermez. Bazı tarayıcılar önce sayfaya bir kez tıklanmasını ister.', voiceKinds: { wait: 'Bekleyenler', start: 'İşe başlayanlar', done: 'İşi bitenler', err: 'Hatalar', chat: 'Sohbetler' }, voicePick: 'Konuşan ses', voiceAuto: 'Otomatik (her ajana bir ses)', voiceNone: 'Bu tarayıcıda Türkçe ses yok. Edge’de doğal Türkçe sesler var; Windows’ta Türkçe dil paketi de bir ses ekler.', voiceOn: 'Seslendirme açık.',
       say: { wait: (n, w) => `${n} sizi bekliyor${w ? ': ' + w : ''}.`, start: (n, w) => `${n} işe başladı${w ? ': ' + w : ''}.`, done: (n, w) => `${n} işini bitirdi${w ? ': ' + w : ''}.`, err: (n, w) => `${n} hata aldı${w ? ': ' + w : ''}.` },
       voiceSex: "Ses", voiceSexAuto: "Görünüşe göre", female: "Kadın", male: "Erkek", voiceSexMode: "Kadın / erkek", voiceSexLook: "Ofisteki görünüşe göre", voiceSexMix: "Karışık (bir kadın, bir erkek)", voiceSexF: "Herkes kadın sesiyle", voiceSexM: "Herkes erkek sesiyle", voiceF: "Kadın sesi", voiceM: "Erkek sesi", voiceNoF: "Bu tarayıcıda Türkçe kadın sesi yok; kadın ajanlar da aynı sesle konuşur (bazı tarayıcılar sesi inceltir, Windows’taki Chrome inceltmez). Microsoft Edge’de doğal kadın sesi var (Emel).", openEdge: "Edge’de aç", voiceNoM: "Bu tarayıcıda Türkçe erkek sesi yok; erkek ajanlar kadın sesinin kalınlaştırılmış hâliyle konuşur. Microsoft Edge’de doğal erkek sesi var (Ahmet).", voiceTry: "Dene", voiceTryF: "Merhaba, ben kadın sesiyim.", voiceTryM: "Merhaba, ben erkek sesiyim.", sHuman: 'İnsan masası', sNotify: 'Masaüstü bildirimi',
@@ -607,6 +609,7 @@
       layout: 'Anordnung', layoutAuto: 'Automatisch (an die Seite anpassen)', layoutSide: 'Büro und Karten nebeneinander', layoutStack: 'Karten unter dem Büro',
       openPaperclip: 'Paperclip in eigenem Tab öffnen', kpiTitle: 'Fortschritt Ihrer Aufgaben', kpi: 'Ihre Aufgaben', kpiOpen: 'Offen', kpiAvg: 'Durchschnittlicher Fortschritt', kpiDone7: 'In 7 Tagen erledigt', kpiLead: 'Übliche Dauer', kpiBlocked: 'Wartet auf andere Aufgaben',
       waitsOn1: (id) => `wartet auf ${id}`, waitsOnN: (n, id) => `wartet auf ${n} Aufgaben (${id} …)`, waitsSubs: (n) => `wartet auf ${n} Teilaufgaben`, waitsYou: 'wartet auf Sie', stalled: (n) => `${n} hängen`,
+      sBuilding: 'Gebäude: ein Stockwerk pro Projekt', buildingNote: 'Die Agenten jedes Projekts arbeiten auf ihrer eigenen Etage und kommen und gehen mit dem Aufzug. Experimentell.',
       sView: 'Ansicht', sAlerts: 'Hinweise', sMore: 'Mehr', sCopy: 'Link kopieren', sLogo: 'Logo…', sNoLogo: 'Logo entfernen', sExport: 'Exportieren', sImport: 'Importieren…', sRecord: '30-s-Video', sPets: "Haustiere", petsNote: "Tiere, die durchs Büro streifen. Zum Begrüßen anklicken.", petName: {"cat": "Katze", "dog": "Hund", "rabbit": "Kaninchen", "robot": "Saugroboter"}, petSay: {"cat": "Miau!", "dog": "Wuff!", "rabbit": "♥", "robot": "Piep piep"}, sVoice: 'Sprachausgabe (Agenten sprechen)', voiceNote: 'Der Browser liest vor, was passiert, mit eigener Stimme pro Agent. Kostenlos und im Browser eingebaut; Cubicle sendet nichts. Manche Browser brauchen erst einen Klick auf die Seite.', voiceKinds: { wait: 'Braucht mich', start: 'Beginnt', done: 'Fertig', err: 'Fehler', chat: 'Gespräche' }, voicePick: 'Stimme', voiceAuto: 'Automatisch (eine pro Agent)', voiceNone: 'Dieser Browser hat keine Stimme für diese Sprache. Edge hat natürliche Stimmen; unter Windows fügt ein Sprachpaket eine hinzu.', voiceOn: 'Sprachausgabe ist an.',
       say: { wait: (n, w) => `${n} braucht dich${w ? ': ' + w : ''}.`, start: (n, w) => `${n} beginnt mit der Arbeit${w ? ': ' + w : ''}.`, done: (n, w) => `${n} ist fertig${w ? ': ' + w : ''}.`, err: (n, w) => `${n} hat einen Fehler${w ? ': ' + w : ''}.` },
       voiceSex: "Stimme", voiceSexAuto: "Wie gezeichnet", female: "Weiblich", male: "Männlich", voiceSexMode: "Frauen / Männer", voiceSexLook: "Wie das Büro sie zeigt", voiceSexMix: "Gemischt (abwechselnd)", voiceSexF: "Alle mit Frauenstimme", voiceSexM: "Alle mit Männerstimme", voiceF: "Frauenstimme", voiceM: "Männerstimme", voiceNoF: "Dieser Browser hat keine Frauenstimme für diese Sprache; Frauen sprechen mit derselben Stimme (manche Browser heben die Tonhöhe, Chrome unter Windows nicht). Microsoft Edge hat natürliche Frauenstimmen.", openEdge: "In Edge öffnen", voiceNoM: "Dieser Browser hat keine Männerstimme für diese Sprache; Männer sprechen mit der tiefer gestellten Frauenstimme. Microsoft Edge hat natürliche Männerstimmen.", voiceTry: "Testen", voiceTryF: "Hallo, das ist eine Frauenstimme.", voiceTryM: "Hallo, das ist eine Männerstimme.", sHuman: 'Ihr Schreibtisch', sNotify: 'Desktop-Benachrichtigung',
@@ -716,6 +719,7 @@
       layout: 'Disposición', layoutAuto: 'Automática (ajustar a la página)', layoutSide: 'Oficina y tarjetas lado a lado', layoutStack: 'Tarjetas debajo de la oficina',
       openPaperclip: 'Abrir Paperclip en su propia pestaña', kpiTitle: 'Progreso de las tareas que diste', kpi: 'Tareas que diste', kpiOpen: 'Abiertas', kpiAvg: 'Progreso medio', kpiDone7: 'Terminadas en 7 días', kpiLead: 'Tiempo habitual', kpiBlocked: 'Esperan otras tareas',
       waitsOn1: (id) => `espera a ${id}`, waitsOnN: (n, id) => `espera ${n} tareas (${id}…)`, waitsSubs: (n) => `espera ${n} subtareas`, waitsYou: 'te espera', stalled: (n) => `${n} atascadas`,
+      sBuilding: 'Edificio: una planta por proyecto', buildingNote: 'Los agentes de cada proyecto trabajan en su propia planta y entran y salen en ascensor. Experimental.',
       sView: 'Vista', sAlerts: 'Avisos', sMore: 'Más', sCopy: 'Copiar enlace', sLogo: 'Logo…', sNoLogo: 'Quitar logo', sExport: 'Exportar', sImport: 'Importar…', sRecord: 'Vídeo de 30 s', sPets: "Mascotas", petsNote: "Animales que pasean por la oficina. Haz clic en uno para saludarlo.", petName: {"cat": "Gato", "dog": "Perro", "rabbit": "Conejo", "robot": "Robot aspirador"}, petSay: {"cat": "¡Miau!", "dog": "¡Guau!", "rabbit": "♥", "robot": "Bip bup"}, sVoice: 'Voz (los agentes hablan)', voiceNote: 'El navegador lee en voz alta lo que pasa, con una voz para cada agente. Gratis e integrado en el navegador; Cubicle no envía nada. Algunos navegadores piden antes un clic en la página.', voiceKinds: { wait: 'Me necesitan', start: 'Empiezan', done: 'Terminan', err: 'Errores', chat: 'Charlas' }, voicePick: 'Voz', voiceAuto: 'Automática (una por agente)', voiceNone: 'Este navegador no tiene voz para este idioma. Edge tiene voces naturales; en Windows, un paquete de idioma añade una.', voiceOn: 'La voz está activada.',
       say: { wait: (n, w) => `${n} te necesita${w ? ': ' + w : ''}.`, start: (n, w) => `${n} empieza a trabajar${w ? ': ' + w : ''}.`, done: (n, w) => `${n} terminó${w ? ': ' + w : ''}.`, err: (n, w) => `${n} tuvo un error${w ? ': ' + w : ''}.` },
       voiceSex: "Voz", voiceSexAuto: "Según el aspecto", female: "Femenina", male: "Masculina", voiceSexMode: "Mujeres / hombres", voiceSexLook: "Según cómo se ven", voiceSexMix: "Mixto (uno y uno)", voiceSexF: "Todos con voz de mujer", voiceSexM: "Todos con voz de hombre", voiceF: "Voz de mujer", voiceM: "Voz de hombre", voiceNoF: "Este navegador no tiene voz de mujer para este idioma; las mujeres hablan con la misma voz (algunos navegadores la hacen más aguda, Chrome en Windows no). Microsoft Edge tiene voces naturales de mujer.", openEdge: "Abrir en Edge", voiceNoM: "Este navegador no tiene voz de hombre para este idioma; los hombres hablan con la voz de mujer más grave. Microsoft Edge tiene voces naturales de hombre.", voiceTry: "Probar", voiceTryF: "Hola, esta es una voz de mujer.", voiceTryM: "Hola, esta es una voz de hombre.", sHuman: 'Tu escritorio', sNotify: 'Notificación de escritorio',
@@ -825,6 +829,7 @@
       layout: 'Disposition', layoutAuto: 'Automatique (adapter à la page)', layoutSide: 'Bureau et cartes côte à côte', layoutStack: 'Cartes sous le bureau',
       openPaperclip: 'Ouvrir Paperclip dans son propre onglet', kpiTitle: 'Avancement des tâches que vous avez données', kpi: 'Vos tâches', kpiOpen: 'Ouvertes', kpiAvg: 'Avancement moyen', kpiDone7: 'Terminées en 7 jours', kpiLead: 'Durée habituelle', kpiBlocked: 'En attente d’autres tâches',
       waitsOn1: (id) => `attend ${id}`, waitsOnN: (n, id) => `attend ${n} tâches (${id}…)`, waitsSubs: (n) => `attend ${n} sous-tâches`, waitsYou: 'vous attend', stalled: (n) => `${n} bloquées`,
+      sBuilding: 'Immeuble : un étage par projet', buildingNote: 'Les agents de chaque projet travaillent à leur étage et vont et viennent par l’ascenseur. Expérimental.',
       sView: 'Affichage', sAlerts: 'Alertes', sMore: 'Plus', sCopy: 'Copier le lien', sLogo: 'Logo…', sNoLogo: 'Retirer le logo', sExport: 'Exporter', sImport: 'Importer…', sRecord: 'Vidéo de 30 s', sPets: "Animaux", petsNote: "Des animaux qui se promènent dans le bureau. Cliquez sur l’un d’eux pour le saluer.", petName: {"cat": "Chat", "dog": "Chien", "rabbit": "Lapin", "robot": "Robot aspirateur"}, petSay: {"cat": "Miaou !", "dog": "Ouaf !", "rabbit": "♥", "robot": "Bip boup"}, sVoice: 'Voix (les agents parlent)', voiceNote: 'Le navigateur lit à voix haute ce qui se passe, avec une voix par agent. Gratuit et intégré au navigateur ; Cubicle n’envoie rien. Certains navigateurs demandent d’abord un clic sur la page.', voiceKinds: { wait: 'Besoin de moi', start: 'Commencent', done: 'Terminent', err: 'Erreurs', chat: 'Discussions' }, voicePick: 'Voix', voiceAuto: 'Automatique (une par agent)', voiceNone: 'Ce navigateur n’a pas de voix pour cette langue. Edge a des voix naturelles ; sous Windows, un module linguistique en ajoute une.', voiceOn: 'La voix est activée.',
       say: { wait: (n, w) => `${n} a besoin de vous${w ? ' : ' + w : ''}.`, start: (n, w) => `${n} se met au travail${w ? ' : ' + w : ''}.`, done: (n, w) => `${n} a terminé${w ? ' : ' + w : ''}.`, err: (n, w) => `${n} a rencontré une erreur${w ? ' : ' + w : ''}.` },
       voiceSex: "Voix", voiceSexAuto: "Selon l’apparence", female: "Féminine", male: "Masculine", voiceSexMode: "Femmes / hommes", voiceSexLook: "Selon leur apparence", voiceSexMix: "Mélangé (un sur deux)", voiceSexF: "Tout le monde en voix de femme", voiceSexM: "Tout le monde en voix d’homme", voiceF: "Voix de femme", voiceM: "Voix d’homme", voiceNoF: "Ce navigateur n’a pas de voix de femme pour cette langue ; les femmes parlent avec la même voix (certains navigateurs la rendent plus aiguë, pas Chrome sous Windows). Microsoft Edge a des voix naturelles de femme.", openEdge: "Ouvrir dans Edge", voiceNoM: "Ce navigateur n’a pas de voix d’homme pour cette langue ; les hommes parlent avec la voix de femme plus grave. Microsoft Edge a des voix naturelles d’homme.", voiceTry: "Essayer", voiceTryF: "Bonjour, voici une voix de femme.", voiceTryM: "Bonjour, voici une voix d’homme.", sHuman: 'Votre bureau', sNotify: 'Notification de bureau',
@@ -934,6 +939,7 @@
       layout: '布局', layoutAuto: '自动（适应页面）', layoutSide: '办公室和卡片并排', layoutStack: '卡片在办公室下方',
       openPaperclip: '在单独的标签页中打开 Paperclip', kpiTitle: '你分配的任务进度', kpi: '你分配的任务', kpiOpen: '进行中', kpiAvg: '平均进度', kpiDone7: '7 天内完成', kpiLead: '通常完成时间', kpiBlocked: '等待其他任务',
       waitsOn1: (id) => `等待 ${id}`, waitsOnN: (n, id) => `等待 ${n} 个任务（${id}…）`, waitsSubs: (n) => `等待 ${n} 个子任务`, waitsYou: '在等你', stalled: (n) => `${n} 个停滞`,
+      sBuilding: '大楼：每个项目一层', buildingNote: '每个项目的代理在自己的楼层工作，乘电梯进出。实验功能。',
       sView: '显示', sAlerts: '提醒', sMore: '更多', sCopy: '复制链接', sLogo: '标志…', sNoLogo: '移除标志', sExport: '导出', sImport: '导入…', sRecord: '录制 30 秒', sPets: "宠物", petsNote: "在办公室里闲逛的小动物。点一下打个招呼。", petName: {"cat": "猫", "dog": "狗", "rabbit": "兔子", "robot": "扫地机器人"}, petSay: {"cat": "喵！", "dog": "汪！", "rabbit": "♥", "robot": "哔哔"}, sVoice: '语音（代理说话）', voiceNote: '浏览器用每个代理自己的声音朗读发生的事情。免费，浏览器自带；Cubicle 不会发送任何内容。有些浏览器需要先点一下页面。', voiceKinds: { wait: '需要我', start: '开始工作', done: '完成工作', err: '出错', chat: '聊天' }, voicePick: '朗读声音', voiceAuto: '自动（每个代理一个）', voiceNone: '这个浏览器没有该语言的声音。Edge 有自然语音；在 Windows 上安装语言包也会添加。', voiceOn: '语音已开启。',
       say: { wait: (n, w) => `${n} 需要你${w ? '：' + w : ''}。`, start: (n, w) => `${n} 开始工作${w ? '：' + w : ''}。`, done: (n, w) => `${n} 完成了${w ? '：' + w : ''}。`, err: (n, w) => `${n} 出错了${w ? '：' + w : ''}。` },
       voiceSex: "声音", voiceSexAuto: "按外观", female: "女声", male: "男声", voiceSexMode: "女声 / 男声", voiceSexLook: "按办公室里的外观", voiceSexMix: "混合（一男一女）", voiceSexF: "全部女声", voiceSexM: "全部男声", voiceF: "女声", voiceM: "男声", voiceNoF: "这个浏览器没有该语言的女声，女性代理也用同一个声音（有些浏览器会调高音调，Windows 上的 Chrome 不会）。Microsoft Edge 有自然女声。", openEdge: "在 Edge 中打开", voiceNoM: "这个浏览器没有该语言的男声，男性代理会用调低的女声说话。Microsoft Edge 有自然男声。", voiceTry: "试听", voiceTryF: "你好，这是女声。", voiceTryM: "你好，这是男声。", sHuman: '你的办公桌', sNotify: '桌面通知',
@@ -1043,6 +1049,7 @@
       layout: 'التخطيط', layoutAuto: 'تلقائي (ملاءمة الصفحة)', layoutSide: 'المكتب والبطاقات جنبًا إلى جنب', layoutStack: 'البطاقات أسفل المكتب',
       openPaperclip: 'افتح Paperclip في علامة تبويب مستقلة', kpiTitle: 'تقدم المهام التي أسندتها', kpi: 'المهام التي أسندتها', kpiOpen: 'مفتوحة', kpiAvg: 'متوسط التقدم', kpiDone7: 'أُنجزت خلال 7 أيام', kpiLead: 'المدة المعتادة', kpiBlocked: 'تنتظر مهام أخرى',
       waitsOn1: (id) => `ينتظر ${id}`, waitsOnN: (n, id) => `ينتظر ${n} مهام (${id}…)`, waitsSubs: (n) => `ينتظر ${n} مهام فرعية`, waitsYou: 'ينتظرك', stalled: (n) => `${n} متعثرة`,
+      sBuilding: 'مبنى: طابق لكل مشروع', buildingNote: 'يعمل وكلاء كل مشروع في طابقهم ويصلون ويغادرون بالمصعد. تجريبي.',
       sView: 'العرض', sAlerts: 'التنبيهات', sMore: 'المزيد', sCopy: 'انسخ الرابط', sLogo: 'الشعار…', sNoLogo: 'أزل الشعار', sExport: 'تصدير', sImport: 'استيراد…', sRecord: 'فيديو 30 ث', sPets: "حيوانات أليفة", petsNote: "حيوانات تتجول في المكتب. انقر على أحدها لتحيّيه.", petName: {"cat": "قطة", "dog": "كلب", "rabbit": "أرنب", "robot": "مكنسة روبوت"}, petSay: {"cat": "مياو!", "dog": "هاو!", "rabbit": "♥", "robot": "بيب بوب"}, sVoice: 'الصوت (الوكلاء يتكلمون)', voiceNote: 'يقرأ المتصفح ما يحدث بصوت خاص لكل وكيل. مجاني ومدمج في المتصفح؛ لا يرسل Cubicle أي شيء. بعض المتصفحات تطلب نقرة على الصفحة أولًا.', voiceKinds: { wait: 'يحتاجونني', start: 'يبدؤون العمل', done: 'أنهوا العمل', err: 'الأخطاء', chat: 'المحادثات' }, voicePick: 'الصوت المتحدث', voiceAuto: 'تلقائي (صوت لكل وكيل)', voiceNone: 'لا يوجد في هذا المتصفح صوت لهذه اللغة. في Edge أصوات طبيعية؛ وفي Windows تضيف حزمة اللغة صوتًا.', voiceOn: 'الصوت مُفعّل.',
       say: { wait: (n, w) => `${n} يحتاجك${w ? ': ' + w : ''}.`, start: (n, w) => `${n} بدأ العمل${w ? ': ' + w : ''}.`, done: (n, w) => `${n} أنهى العمل${w ? ': ' + w : ''}.`, err: (n, w) => `${n} واجه خطأ${w ? ': ' + w : ''}.` },
       voiceSex: "الصوت", voiceSexAuto: "حسب المظهر", female: "أنثى", male: "ذكر", voiceSexMode: "نساء / رجال", voiceSexLook: "حسب مظهرهم في المكتب", voiceSexMix: "مختلط (واحد بواحد)", voiceSexF: "الجميع بصوت امرأة", voiceSexM: "الجميع بصوت رجل", voiceF: "صوت امرأة", voiceM: "صوت رجل", voiceNoF: "لا يوجد في هذا المتصفح صوت امرأة لهذه اللغة؛ تتحدث النساء بالصوت نفسه (بعض المتصفحات ترفع نبرته، وChrome على Windows لا يفعل). في Microsoft Edge أصوات نسائية طبيعية.", openEdge: "افتح في Edge", voiceNoM: "لا يوجد في هذا المتصفح صوت رجل لهذه اللغة؛ يتحدث الرجال بصوت المرأة بنبرة أخفض. في Microsoft Edge أصوات رجالية طبيعية.", voiceTry: "جرّب", voiceTryF: "مرحبًا، هذا صوت امرأة.", voiceTryM: "مرحبًا، هذا صوت رجل.", sHuman: 'مكتبك', sNotify: 'إشعار سطح المكتب',
@@ -1175,27 +1182,32 @@
   // A floor is the original room (12 desks, 12 lounge spots); agents stay on their own floor and
   // arrive by the lift. Desk and lounge indices of floor f are f*12 .. f*12+11.
   const FH = 13 * T, SHAFT = 2 * T, PER_FLOOR = 12;
-  let FLOORS = [], buildKey = '';
+  let FLOORS = [], FLOORKEYS = [], buildKey = '';
   const floorY = (f) => (FLOORS.length - 1 - f) * FH;      // the first floor is at the bottom
   function buildingWanted() {
-    let v = params.get('building'); try { if (!v) v = settings.building; } catch (_) {}
-    return v === 'on';
+    try { return settings.building === 'on'; } catch (_) { return false; }
   }
   // Floors from the agents: by project (a subagent follows its parent), twelve to a floor.
   function planFloors(sorted) {
-    if (!buildingWanted() || humanOn()) return { floors: [], at: new Map() };
+    if (!buildingWanted() || humanOn()) return { floors: [], at: new Map(), keys: new Map() };
     const byId = new Map(sorted.map((a) => [a.id, a]));
     const keyOf = (a, n = 0) => a.project || (a.parent && n < 6 && byId.get(a.parent) ? keyOf(byId.get(a.parent), n + 1) : '') || a.fl || '';
-    const groups = new Map();
-    for (const a of sorted) { const k = keyOf(a) || '·'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(a.id); }
-    if (groups.size < 2) return { floors: [], at: new Map() };
+    const found = new Map(), keys = new Map();
+    for (const a of sorted) { const k = keyOf(a) || '·'; keys.set(a.id, k); if (!found.has(k)) found.set(k, []); found.get(k).push(a.id); }
+    // someone still walking to the lift keeps their floor until they are gone
+    for (const [id, sp] of sprites) if (sp.leaving && sp.floorKey !== undefined && !keys.has(id)) { if (!found.has(sp.floorKey)) found.set(sp.floorKey, []); found.get(sp.floorKey).push(id); }
+    if (found.size < 2) return { floors: [], at: new Map(), keys };
+    // floors keep their order: a new project goes on top, a project that is gone leaves a gap that closes
+    const order = [...FLOORKEYS.filter((k) => found.has(k)), ...[...found.keys()].filter((k) => !FLOORKEYS.includes(k))];
+    FLOORKEYS = order;
+    const groups = new Map(order.map((k) => [k, found.get(k)]));
     const floors = [], at = new Map();
     for (const [k, ids] of groups) for (let i = 0; i < ids.length; i += PER_FLOOR) {
       const part = ids.slice(i, i + PER_FLOOR), f = floors.length;
       floors.push({ key: k, label: k === '·' ? '' : k, part: i / PER_FLOOR + 1, ids: part });
       part.forEach((id, j) => at.set(id, { f, k: j }));
     }
-    return { floors, at };
+    return { floors, at, keys };
   }
   function layoutBuilding() {
     ROWS = 3; WINGS = 1; OX = 0; DESKS = []; LOUNGE = [];
@@ -2464,16 +2476,35 @@
   function sync(agents, issues) {
     const shift = humanOn() ? 1 : 0;      // the human sits at the first desk
     const sorted = [...agents].sort((a, b) => ((a._src || 0) - (b._src || 0)) || String(a.createdAt).localeCompare(String(b.createdAt)));
+    const present = new Set(agents.map((a) => a.id));
+    // An agent missing from one answer (a source slow to reply, a feed read mid-write) stays a
+    // moment: gone for good only after two answers in a row, so it does not walk in again.
+    for (const [id, s] of sprites) if (!present.has(id) && !s.leaving && ++s.missing >= 2) {
+      // a run that ends by leaving (a headless worker, a session closed at the end of its turn)
+      if (s.status === 'running') say(s, L.say.done(s.name, taskWords(s)), 'done');
+      // in a building the agent walks to the lift and goes down
+      if (FLOORS.length && synced && !document.hidden) { s.leaving = true; s.chat = null; s.meetUntil = 0; s.queueIdx = -1; s.leaveAt = 0; continue; }
+      s.el.remove(); sprites.delete(id);
+    }
     const plan = planFloors(sorted);
     const wasBuilding = FLOORS.length > 0, planKey = plan.floors.map((x) => x.key + x.ids.length).join('|');
     FLOORS = plan.floors;
     layoutFor(agents.length + shift, wasBuilding !== (FLOORS.length > 0) || planKey !== floorsKey);
-    floorsKey = planKey;
+    // The floors are counted from the bottom, so a new or a vacated floor moves everybody down or up with the building.
+    if (wasBuilding && FLOORS.length && FLOORS.length !== floorsN) {
+      const dy = (FLOORS.length - floorsN) * FH;
+      for (const [id, s] of sprites) { if (s.leaving) { s.el.remove(); sprites.delete(id); continue; } s.y += dy; s.path = null; s.pathKey = null; }
+      for (const p of pets) { p.y += dy; p.path = null; p.pathKey = ''; }
+    }
+    if (!FLOORS.length) for (const [id, s] of sprites) if (s.leaving) { s.el.remove(); sprites.delete(id); }     // no building any more
+    floorsN = FLOORS.length; floorsKey = planKey;
     const seen = new Set();
     sorted.forEach((a, idx) => {
       seen.add(a.id);
       let s = sprites.get(a.id);
       const fl = plan.at.get(a.id);                       // building mode: this agent's floor and place on it
+      if (s) s.leaving = false;                           // back before it reached the lift
+      if (s && plan.keys.has(a.id)) s.floorKey = plan.keys.get(a.id);
       if (!s) {
         const h = hash(a.id);
         const spot = fl ? LOUNGE[fl.f * PER_FLOOR + fl.k % PER_FLOOR] : LOUNGE[idx % LOUNGE.length];
@@ -2483,7 +2514,7 @@
           // (>>> keeps the index positive: h is an unsigned 32-bit hash.)
           baseShirt: SHIRTS[(h >>> 6) % SHIRTS.length], baseHair: HAIRS[h % HAIRS.length], baseSkin: SKINS[(h >>> 3) % SKINS.length],
           ...(() => { const k = keptSpot(a.id); return k && !fl ? { x: k[0], y: k[1] } : fl && synced ? { x: BASE_CW + SHAFT / 2, y: floorY(fl.f) + FH - 16 } : { x: spot[0] * T, y: spot[1] * T }; })(),
-          lounge: fl ? fl.f * PER_FLOOR + fl.k % PER_FLOOR : idx % LOUNGE.length, nextWander: performance.now() / 1000 + 5 + (h % 10),
+          floorKey: plan.keys.get(a.id), lounge: fl ? fl.f * PER_FLOOR + fl.k % PER_FLOOR : idx % LOUNGE.length, nextWander: performance.now() / 1000 + 5 + (h % 10),
           bubble: null, bubbleClass: '', bubbleUntil: 0, prevStatus: a.status, fresh: synced,
         };
         const el = document.createElement('div');
@@ -2505,6 +2536,9 @@
         s.desk = DESKS[fl.f * PER_FLOOR + fl.k]; s.floor = fl.f; s.loungeLo = fl.f * PER_FLOOR; s.loungeN = PER_FLOOR;
         if (s.lounge < s.loungeLo || s.lounge >= s.loungeLo + PER_FLOOR) s.lounge = s.loungeLo + fl.k % PER_FLOOR;
       } else { s.desk = DESKS[(idx + shift) % DESKS.length]; s.floor = 0; s.loungeLo = 0; s.loungeN = 0; }
+      if (fl && s.floorWas !== undefined && s.floorWas !== fl.f) settle(s);          // its floor was renumbered: no walk through the walls
+      s.floorWas = fl ? fl.f : undefined;
+      if (wasBuilding !== (FLOORS.length > 0)) settle(s);                            // the building appeared or went: everybody to their place
       s.realName = s.name = a.name;            // applyLook may show a name chosen in Cubicle instead
       s.urlKey = a.urlKey !== undefined ? a.urlKey || '' : undefined;
       s.lastFail = a.lastFail || null;
@@ -2543,18 +2577,11 @@
       applyLook(s);
       s.el.querySelector('.name').textContent = s.name;
     });
-    // An agent missing from one answer (a source slow to reply, a feed read mid-write) stays a
-    // moment: gone for good only after two answers in a row, so it does not walk in again.
-    for (const [id, s] of sprites) if (!seen.has(id) && ++s.missing >= 2) {
-      // a run that ends by leaving (a headless worker, a session closed at the end of its turn)
-      if (s.status === 'running') say(s, L.say.done(s.name, taskWords(s)), 'done');
-      s.el.remove(); sprites.delete(id);
-    }
     handOffs(issues);
     renderCards();
     synced = true;     // alerts only for changes after the first look at the office
   }
-  let synced = false, floorsKey = '';
+  let synced = false, floorsKey = '', floorsN = 0;
 
   // Hand-offs: when an issue moves from one agent to another between two polls, both walk to
   // the lounge table for a few seconds, and the one handing over says what it passes on.
@@ -2725,6 +2752,7 @@
   // the tab was hidden, so arrivals and moves would otherwise all play out now).
   document.addEventListener('visibilitychange', () => { if (!document.hidden) for (const s of sprites.values()) if (s.walking) settle(s); });
   function targetFor(s, now) {
+    if (s.leaving) return [BASE_CW + SHAFT / 2, floorY(s.floor || 0) + FH - 16, false];
     if (s.meetUntil > now) return [s.meetSpot[0] * T, s.meetSpot[1] * T, false];
     if (s.queueIdx >= 0) { const q = queueSpots()[s.queueIdx]; if (q) return [q[0], q[1], false]; }
     if (s.chat && s.status === 'idle') return s.chat.a === s ? [...s.chat.spot, false] : [...s.chat.stay, false];
@@ -2758,6 +2786,7 @@
     } else {
       s.walking = false;
     }
+    if (s.leaving && !s.walking) { s.leaveAt = s.leaveAt || now; if (now - s.leaveAt > 0.7) { s.el.remove(); sprites.delete(s.id); return; } }
     s.seated = !s.walking && atDesk && Math.hypot(tx - s.x, ty - s.y) < 1.5;
     s.typing = s.seated && s.status === 'running';
   }
@@ -4288,6 +4317,7 @@
   if (params.get('theme')) settings.theme = params.get('theme');
   if (['auto', '30', '15', '60'].includes(params.get('fps'))) settings.fps = params.get('fps');
   if (['auto', 'height', 'side', 'stack'].includes(params.get('layout'))) settings.layout = params.get('layout') === 'height' ? 'side' : params.get('layout');
+  if (['on', 'off'].includes(params.get('building'))) settings.building = params.get('building');
   if (['0', '1'].includes(params.get('human'))) settings.human = params.get('human') === '1';
   if (params.has('voice')) settings.voice = params.get('voice') === 'all' ? ['wait', 'start', 'done', 'err', 'chat'] : params.get('voice').split(',').map((x) => x.trim()).filter((x) => ['wait', 'start', 'done', 'err', 'chat'].includes(x));
   if (['mix', 'f', 'm'].includes(params.get('voicesex'))) settings.voiceSex = params.get('voicesex');
@@ -4581,6 +4611,7 @@
     if (settings.lang) u.searchParams.set('lang', settings.lang);
     if (VOICE_KINDS.some(voiceWanted)) u.searchParams.set('voice', VOICE_KINDS.filter(voiceWanted).join(',')); else u.searchParams.delete('voice');
     if (settings.voiceSex) u.searchParams.set('voicesex', settings.voiceSex); else u.searchParams.delete('voicesex');
+    if (settings.building === 'on') u.searchParams.set('building', 'on'); else u.searchParams.delete('building');
     if (petsWanted().length) u.searchParams.set('pets', petsWanted().join(',')); else u.searchParams.delete('pets');
     return u;
   }
@@ -4616,7 +4647,7 @@
       own('lang', L.language, [['', L.languageAuto], ...Object.keys(STR).map((k) => [k, LANG_NAMES[k] || k])], settings.lang || '') +
       own('fps', L.fps, [['auto', L.fpsAuto], ['30', L.fps30], ['15', L.fps15]], settings.fps || 'auto') +
       `<div class="checks">${check('set-anim', animOn(), L.anim, L.viewNote, !cardsOn())}${check('set-cards', cardsOn(), L.cardsToggle, L.viewNote, !animOn())}` +
-      (animOn() ? check('set-human', humanOn(), L.sHuman, L.human) + (humanOn() ? `<button type="button" id="set-mylook" class="mini" title="${esc(L.myLook)}">✎ ${esc(L.myLook)}</button>` : '') : '') + '</div>' +
+      (animOn() ? check('set-building', buildingWanted(), L.sBuilding, L.buildingNote, humanOn()) + check('set-human', humanOn(), L.sHuman, L.human) + (humanOn() ? `<button type="button" id="set-mylook" class="mini" title="${esc(L.myLook)}">✎ ${esc(L.myLook)}</button>` : '') : '') + '</div>' +
       (animOn() ? `<div class="srow" title="${esc(L.petsNote)}"><label>${esc(L.sPets)}</label><div class="pets">${PET_KINDS.map((k) => `<button type="button" data-pet="${k}" aria-pressed="${petsWanted().includes(k)}" title="${esc(L.petName[k])}" aria-label="${esc(L.petName[k])}">${PET_ICON[k]}</button>`).join('')}</div></div>` : '') +
       `<div class="shead">${esc(L.sAlerts)}</div>` +
       `<div class="checks">${check('set-notify', settings.notify, L.sNotify, L.notify)}</div>` +
@@ -4666,6 +4697,8 @@
     if (rec) rec.addEventListener('click', (e) => { if (!recording) startRecording(e.target); });
     panel.querySelector('#set-tg').addEventListener('click', () => { panel.hidden = true; openTelegram(); });
     panel.querySelector('#set-cfg').addEventListener('click', () => { panel.hidden = true; openConfig(); });
+    const bb = panel.querySelector('#set-building');
+    if (bb) bb.addEventListener('change', (e) => { settings.building = e.target.checked ? 'on' : 'off'; save(); poll(); });
     const hb = panel.querySelector('#set-human');
     if (hb) hb.addEventListener('change', (e) => { settings.human = e.target.checked; save(); if (!settings.human) hideHuman(); renderSettings(); poll(); });
     panel.querySelectorAll('[data-pet]').forEach((b) => b.addEventListener('click', () => {
