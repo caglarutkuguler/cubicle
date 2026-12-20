@@ -367,6 +367,7 @@ function shapeFeed(data) {
     if (a.error) r.error = REDACT ? 'error' : a.error;
     if (a.parent) r.parent = String(a.parent);
     if (a.project && !REDACT) r.project = String(a.project).slice(0, 60);
+    if (a.department && !REDACT) r.department = String(a.department).slice(0, 40);
     // When the current turn began, what the run said last, and the main task it belongs to.
     if (Number.isFinite(a.turnStart)) r.turnStart = a.turnStart;
     if (a.result && !REDACT) r.result = String(a.result).slice(0, 1200);

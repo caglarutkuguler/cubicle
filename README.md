@@ -16,7 +16,7 @@ Your agents get a desk. When one starts working it walks over, sits down and sta
 - **GitHub Copilot** Desktop and CLI sessions can join the office through the [local exporter and hook examples](examples/github-copilot/).
 - **Runs anywhere Node runs.** `npx`, a clone, a systemd unit, or a browser tab pointed at the hosted demo.
 - **Themes.** The classic pixel office, or HD rooms: a holding HQ, a plaza office, a warehouse, a factory, a space base and a military operations room. Pick one from the ⚙ menu; a theme is one file anyone can add.
-- **A building, not just a room.** Switch on ⚙ → *Building* and every project gets its own floor, with a lift: agents ride it in when they start and out when they finish. Experimental, off by default.
+- **A building, not just a room.** Switch on ⚙ → *Building* and every project gets its own floor, with a lift: a lift for arrivals and departures, a room per department, a meeting room on every floor, a street with faded neighbours. Experimental, off by default.
 - **Your people, your brand.** Give any agent a real face from a photo (a wizard crops the head), a hairstyle, a skirt or heels; put your logo on the wall.
 - **Tells you when you're needed.** Optional desktop notification and sound when an agent raises its hand, and a 30-second video recording of the office for sharing.
 - **Act on what you see.** Answer an agent that is waiting for you, chat with it, open its task or its failed run, all from a panel beside it, without leaving the office.
@@ -124,9 +124,14 @@ URL parameters:
 
 [![Building mode: one floor per project; an agent arrives by the lift, another leaves by it](docs/building.gif)](https://caglarutkuguler.github.io/cubicle/?lang=en&demo=14&building=on)
 
-With **⚙ → Building: a floor per project** (or `?building=on`) the office becomes a building: one floor per project, stacked, each with a name plaque and a lift. An agent works on its project's floor, and a new session steps out of the lift while a finished one walks back to it and goes down. Subagents stay on their parent's floor; a floor holds twelve agents, then the project gets another.
+With **⚙ → Building: a floor per project** (or `?building=on`) the office becomes a building: one floor per project, stacked, each with a name plaque and a lift, standing in a street with faded blocks on either side, under the sky of the real hour, with the company's name on the roof.
 
-The floor comes from the agent's `project`: the Claude Code hook sets it to the session folder's name, and any [feed](docs/FEED.md) can send its own; agents without one fall back to their source's name. With fewer than two projects there is nothing to stack, so the office stays a single room. It works in the classic and HD themes, and is not shown with *Your desk* turned on yet. [Try it](https://caglarutkuguler.github.io/cubicle/?lang=en&demo=14&building=on). The GIF is recorded by [`scripts/record-building.py`](scripts/README.md).
+- **Lift.** A new session steps out of it; a finished one walks back to it and goes down. The lamp above each door shows the floor at a glance: green while somebody works, amber for a raised hand, red and blinking for an error.
+- **Departments.** When the agents of a floor belong to two or more departments, each department gets its own room (four desks; three rooms to a floor; a big department takes several) with its name on the wall and a door by the corridor. One department, or none, stays an open floor.
+- **Meeting room.** Every floor has a glass meeting room in the lower right; when a task changes hands, the two agents walk in, talk, and walk out.
+- Subagents stay on their parent's floor; a floor holds twelve agents, then the project gets another floor.
+
+The floor comes from the agent's `project` (the Claude Code hook sets it to the session folder's name) and the room from its `department` (`CUBICLE_DEPARTMENT` in the hook's environment); any [feed](docs/FEED.md) can send both. Agents without a project fall back to their source's name; with fewer than two projects there is nothing to stack and the office stays a single room. It is not shown with *Your desk* turned on yet. [Try it](https://caglarutkuguler.github.io/cubicle/?lang=en&demo=14&building=on). The GIF is recorded by [`scripts/record-building.py`](scripts/README.md).
 
 ## Themes
 

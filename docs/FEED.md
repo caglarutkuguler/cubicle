@@ -38,6 +38,7 @@ A bare array of agents is accepted too.
 | `recent` | no | The last steps, oldest first: `[[startedAtMs, "Bash: npm test", durationMs], ...]` (duration optional while a step runs). Shown as "Last steps" on the card; at most 10 are kept, and `--redact` cuts each to the tool name. |
 | `since` | no | Creation timestamp (any sortable value). Decides desk order; defaults to array order. |
 | `project` | no | Name of the project the agent works in. With ⚙ → *Building* (or `?building=on`; experimental) every project gets its own floor of a building, with a lift; subagents follow their parent. The Claude Code hook sets it to the session folder's name. |
+| `department` | no | Department of the agent. In building mode a floor whose agents belong to two or more departments gets a room for each (four desks a room, three rooms a floor); subagents follow their parent. The Claude Code hook reads it from `CUBICLE_DEPARTMENT`. |
 | `company` | no | Top-level; shown in the header. |
 
 ## Status → behaviour

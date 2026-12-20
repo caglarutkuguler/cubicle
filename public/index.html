@@ -1189,32 +1189,54 @@
   }
   // Floors from the agents: by project (a subagent follows its parent), twelve to a floor.
   function planFloors(sorted) {
-    if (!buildingWanted() || humanOn()) return { floors: [], at: new Map(), keys: new Map() };
+    const none = { floors: [], at: new Map(), keys: new Map(), depts: new Map() };
+    if (!buildingWanted() || humanOn()) return none;
     const byId = new Map(sorted.map((a) => [a.id, a]));
-    const keyOf = (a, n = 0) => a.project || (a.parent && n < 6 && byId.get(a.parent) ? keyOf(byId.get(a.parent), n + 1) : '') || a.fl || '';
-    const found = new Map(), keys = new Map();
-    for (const a of sorted) { const k = keyOf(a) || '·'; keys.set(a.id, k); if (!found.has(k)) found.set(k, []); found.get(k).push(a.id); }
+    const up = (a, field, n = 0) => a[field] || (a.parent && n < 6 && byId.get(a.parent) ? up(byId.get(a.parent), field, n + 1) : '');
+    const found = new Map(), keys = new Map(), depts = new Map();
+    for (const a of sorted) {
+      const k = up(a, 'project') || a.fl || '·'; keys.set(a.id, k); depts.set(a.id, String(up(a, 'department') || ''));
+      if (!found.has(k)) found.set(k, []); found.get(k).push(a.id);
+    }
     // someone still walking to the lift keeps their floor until they are gone
-    for (const [id, sp] of sprites) if (sp.leaving && sp.floorKey !== undefined && !keys.has(id)) { if (!found.has(sp.floorKey)) found.set(sp.floorKey, []); found.get(sp.floorKey).push(id); }
-    if (found.size < 2) return { floors: [], at: new Map(), keys };
+    for (const [id, sp] of sprites) if (sp.leaving && sp.floorKey !== undefined && !keys.has(id)) { if (!found.has(sp.floorKey)) found.set(sp.floorKey, []); found.get(sp.floorKey).push(id); depts.set(id, sp.dept || ''); }
+    if (found.size < 2) return { ...none, keys, depts };
     // floors keep their order: a new project goes on top, a project that is gone leaves a gap that closes
     const order = [...FLOORKEYS.filter((k) => found.has(k)), ...[...found.keys()].filter((k) => !FLOORKEYS.includes(k))];
     FLOORKEYS = order;
-    const groups = new Map(order.map((k) => [k, found.get(k)]));
     const floors = [], at = new Map();
-    for (const [k, ids] of groups) for (let i = 0; i < ids.length; i += PER_FLOOR) {
-      const part = ids.slice(i, i + PER_FLOOR), f = floors.length;
-      floors.push({ key: k, label: k === '·' ? '' : k, part: i / PER_FLOOR + 1, ids: part });
-      part.forEach((id, j) => at.set(id, { f, k: j }));
+    for (const k of order) {
+      const ids = found.get(k), names = [...new Set(ids.map((id) => depts.get(id) || ''))];
+      if (names.length < 2) {
+        // one open floor, twelve desks
+        for (let i = 0; i < ids.length; i += PER_FLOOR) {
+          const part = ids.slice(i, i + PER_FLOOR), f = floors.length;
+          floors.push({ key: k, label: k === '·' ? '' : k, part: i / PER_FLOOR + 1, ids: part, rooms: null });
+          part.forEach((id, j) => at.set(id, { f, k: j }));
+        }
+        continue;
+      }
+      // departments: a room of four desks each (a big department takes several), three rooms to a floor
+      const rooms = [];
+      for (const d of names) { const mine = ids.filter((id) => (depts.get(id) || '') === d); for (let i = 0; i < mine.length; i += 4) rooms.push({ label: d, ids: mine.slice(i, i + 4) }); }
+      for (let i = 0; i < rooms.length; i += 3) {
+        const set = rooms.slice(i, i + 3), f = floors.length;
+        floors.push({ key: k, label: k === '·' ? '' : k, part: i / 3 + 1, ids: set.flatMap((r) => r.ids), rooms: set });
+        set.forEach((r, ri) => r.ids.forEach((id, j) => at.set(id, { f, k: ri * 4 + j })));
+      }
     }
-    return { floors, at, keys };
+    return { floors, at, keys, depts };
   }
+  // On a floor the lower right of the lounge is the meeting room, so the spots there move to the open parts.
+  const BLD_LOUNGE = BASE_LOUNGE.map(([x, y], i) => ({ 3: [15.9, 6.3], 4: [21.3, 9], 5: [16, 9], 8: [13.4, 5.2], 9: [13.4, 12.3] })[i] || [x, y]);
+  const MEET_B = [[17.4, 11.3], [19.4, 11.3]];
+  const ROOM_W1 = Math.round(6.2 * T), ROOM_W2 = Math.round(9.6 * T), GAP0 = 162, GAP1 = 184, MR = { x: 246, y: 154, doorY0: 180, doorY1: 204 };
   function layoutBuilding() {
     ROWS = 3; WINGS = 1; OX = 0; DESKS = []; LOUNGE = [];
     for (let f = 0; f < FLOORS.length; f++) {
       const dy = floorY(f) / T;
       for (const [x, y] of BASE_DESKS) { const d = [x + BX / T, y + dy]; d.base = [x, y]; DESKS.push(d); }
-      for (const [x, y] of BASE_LOUNGE) LOUNGE.push([x + BX / T, y + dy]);
+      for (const [x, y] of BLD_LOUNGE) LOUNGE.push([x + BX / T, y + dy]);
     }
     CW = BX + BASE_CW + SHAFT + BX; CH = SKY + FLOORS.length * FH + GROUND;
     walk = null; queueKey = '';
@@ -1231,7 +1253,7 @@
   }
   function layoutFor(n, force = false) {
     AGENTS = n;
-    if (FLOORS.length) { const k = `b${FLOORS.length}`; if (!force && buildKey === k) return; buildKey = k; layoutBuilding(); return; }
+    if (FLOORS.length) { const k = `b${FLOORS.length}:${FLOORS.map((x) => (x.rooms ? x.rooms.length : 0)).join('')}`; if (!force && buildKey === k) return; buildKey = k; layoutBuilding(); return; }
     buildKey = '';
     const want = targetAspect();
     let best = null;
@@ -2268,7 +2290,7 @@
             title: a.role || a.title || '', createdAt: String(a.since ?? a.createdAt ?? i).padStart(20, '0'),
             status: STATUS_ALIASES[String(a.status || 'idle').toLowerCase()] || 'idle',
             errorReason: a.error || null, task, completedAt: a.completedAt || null,
-            project: a.project ? String(a.project) : '', parent: a.parent ? `${path}#${a.parent}` : null, recent: Array.isArray(a.recent) ? a.recent : null,
+            project: a.project ? String(a.project) : '', department: a.department ? String(a.department) : '', parent: a.parent ? `${path}#${a.parent}` : null, recent: Array.isArray(a.recent) ? a.recent : null,
           };
         });
         return { agents, issues: [], label: p.label };
@@ -2292,7 +2314,7 @@
     roster.length = tasks.length = spend.length = want;
     const agents = roster.map(([name, title], i) => ({
       id: `demo-${i}`, name, title, createdAt: `2026-01-01T00:${String(i).padStart(2, '0')}:00Z`, status: 'idle', errorReason: null,
-      spentMonthlyCents: spend[i][0], budgetMonthlyCents: spend[i][1], project: ['web-app', 'api', 'docs', 'mobile'][i % 4],
+      spentMonthlyCents: spend[i][0], budgetMonthlyCents: spend[i][1], project: ['web-app', 'api', 'docs', 'mobile'][i % 4], department: ['Engineering', 'Marketing', 'Quality'][i % 3],
     }));
     function tick() {
       const s = Math.floor((Date.now() - t0) / 1000);
@@ -2504,7 +2526,7 @@
       let s = sprites.get(a.id);
       const fl = plan.at.get(a.id);                       // building mode: this agent's floor and place on it
       if (s) s.leaving = false;                           // back before it reached the lift
-      if (s && plan.keys.has(a.id)) s.floorKey = plan.keys.get(a.id);
+      if (s && plan.keys.has(a.id)) { s.floorKey = plan.keys.get(a.id); s.dept = plan.depts.get(a.id) || ''; }
       if (!s) {
         const h = hash(a.id);
         const spot = fl ? LOUNGE[fl.f * PER_FLOOR + fl.k % PER_FLOOR] : LOUNGE[idx % LOUNGE.length];
@@ -2514,7 +2536,7 @@
           // (>>> keeps the index positive: h is an unsigned 32-bit hash.)
           baseShirt: SHIRTS[(h >>> 6) % SHIRTS.length], baseHair: HAIRS[h % HAIRS.length], baseSkin: SKINS[(h >>> 3) % SKINS.length],
           ...(() => { const k = keptSpot(a.id); return k && !fl ? { x: k[0], y: k[1] } : fl && synced ? { x: BX + BASE_CW + SHAFT / 2, y: floorY(fl.f) + FH - 16 } : { x: spot[0] * T, y: spot[1] * T }; })(),
-          floorKey: plan.keys.get(a.id), lounge: fl ? fl.f * PER_FLOOR + fl.k % PER_FLOOR : idx % LOUNGE.length, nextWander: performance.now() / 1000 + 5 + (h % 10),
+          floorKey: plan.keys.get(a.id), dept: plan.depts.get(a.id) || '', lounge: fl ? fl.f * PER_FLOOR + fl.k % PER_FLOOR : idx % LOUNGE.length, nextWander: performance.now() / 1000 + 5 + (h % 10),
           bubble: null, bubbleClass: '', bubbleUntil: 0, prevStatus: a.status, fresh: synced,
         };
         const el = document.createElement('div');
@@ -2598,7 +2620,8 @@
       if (!from || !to || from === to || (from.floor || 0) !== (to.floor || 0)) continue;
       const fy = FLOORS.length ? floorY(from.floor || 0) / T : 0, fx = FLOORS.length ? BX / T : OX / T;
       from.meetUntil = to.meetUntil = now + 9;
-      from.meetSpot = [MEET[0][0] + fx, MEET[0][1] + fy]; to.meetSpot = [MEET[1][0] + fx, MEET[1][1] + fy];
+      const M = FLOORS.length ? MEET_B : MEET;
+      from.meetSpot = [M[0][0] + fx, M[0][1] + fy]; to.meetSpot = [M[1][0] + fx, M[1][1] + fy];
       setBubble(from, L.handoff(i.identifier, to.name), '', 8);
       sendEnvelope(from, to);
       setBubble(to, '🤝', '', 8);
@@ -2812,6 +2835,13 @@
         block(0, oy, CW, oy + 2 * T + 4);
         block(BX + 14 * T + 6, oy + 2 * T, BX + 14 * T + 10, oy + 6 * T); block(BX + 14 * T + 6, oy + 8 * T, BX + 14 * T + 10, oy + FH);
         for (const r of (theme.obstacles ? theme.obstacles({ T, CW: BASE_CW, CH: FH }) : DEFAULT_OBSTACLES())) block(r[0] + BX, r[1] + oy, r[2] + BX, r[3] + oy);
+      }
+      for (let f = 0; f < FLOORS.length; f++) {
+        const oy = floorY(f), fl = FLOORS[f];
+        if (fl.rooms) for (let r = 1; r < fl.rooms.length; r++) { const y = oy + (r === 1 ? ROOM_W1 : ROOM_W2); block(BX, y, BX + GAP0, y + 3); block(BX + GAP1, y, BX + 14 * T + 6, y + 3); }
+        block(BX + MR.x, oy + MR.y, BX + BASE_CW, oy + MR.y + 3);                                       // the meeting room: top wall,
+        block(BX + MR.x, oy + MR.y, BX + MR.x + 3, oy + MR.doorY0); block(BX + MR.x, oy + MR.doorY1, BX + MR.x + 3, oy + FH);   // left wall with a door,
+        block(BX + 272, oy + 186, BX + 330, oy + 198);                                                  // and its table
       }
       block(0, 0, BX, CH); block(CW - BX, 0, CW, CH);                       // the neighbouring blocks
     } else {
@@ -3834,6 +3864,32 @@
       g.fillStyle = '#ffe28a'; g.fillText(txt, 8, 9.5);
       g.restore();
     }
+    // departments: a wall between the rooms with a gap by the corridor, and each room's name
+    if (fl.rooms) {
+      const tops = [17, ROOM_W1 + 5, ROOM_W2 + 5], wallEnd = 14 * T + 6;
+      for (let r = 1; r < fl.rooms.length; r++) {
+        const y = r === 1 ? ROOM_W1 : ROOM_W2;
+        for (const [x1, x2] of [[0, GAP0], [GAP1, wallEnd]]) { rect('#59627a', x1, y, x2 - x1, 3); rect('#8d96ab', x1, y, x2 - x1, 1); }
+        rect('#8d96ab', GAP0 - 2, y - 1, 2, 5); rect('#8d96ab', GAP1, y - 1, 2, 5);
+      }
+      g.save(); g.font = 'bold 7px sans-serif'; g.textBaseline = 'middle';
+      fl.rooms.forEach((rm, r) => {
+        if (!rm.label) return;
+        const txt = rm.label.length > 18 ? rm.label.slice(0, 17) + '…' : rm.label, w = Math.ceil(g.measureText(txt).width) + 7;
+        rect('#243050', 3, tops[r], w, 10); rect('#7fb6ff', 3, tops[r], 2, 10);
+        g.fillStyle = '#bcd9ff'; g.fillText(txt, 8, tops[r] + 5.5);
+      });
+      g.restore();
+    }
+    // the meeting room, in the lower right of the lounge: glass walls, a door, a table and a board
+    g.save(); g.globalAlpha = 0.22; rect('#8fb4ff', MR.x + 3, MR.y + 3, BASE_CW - MR.x - 3, FH - MR.y - 3); g.restore();
+    rect('#59627a', MR.x, MR.y, BASE_CW - MR.x, 3); rect('#8d96ab', MR.x, MR.y, BASE_CW - MR.x, 1);
+    rect('#59627a', MR.x, MR.y, 3, MR.doorY0 - MR.y); rect('#59627a', MR.x, MR.doorY1, 3, FH - MR.doorY1);
+    rect('#8d96ab', MR.x - 1, MR.doorY0 - 2, 5, 2); rect('#8d96ab', MR.x - 1, MR.doorY1, 5, 2);
+    rect('#e8eef8', 300, MR.y + 6, 38, 14); rect('#7a8bb0', 304, MR.y + 10, 20, 1); rect('#7a8bb0', 304, MR.y + 14, 28, 1);
+    rect('#6b4423', 272, 186, 58, 12); rect('#8b5a2b', 272, 186, 58, 9);
+    for (const cx of [278, 296, 314]) rect('#3d4663', cx, 200, 10, 5);
+    g.save(); g.font = 'bold 6px sans-serif'; g.textBaseline = 'middle'; g.fillStyle = '#bcd9ff'; g.fillText('MEETING', MR.x + 7, MR.y + 9); g.restore();
   }
   function frame() {
     const now = performance.now() / 1000;
@@ -3886,7 +3942,7 @@
     if (!hum) hideHuman();
     if (hum) { placeHuman(line.length); byDesk.set(DESKS[0], human); list.push({ z: human.y, f: () => theme.drawChar(c, human) }); }
     if (building) FLOORS.forEach((fl, f) => {
-      const cnt = Math.max(4, Math.ceil(fl.ids.length / 4) * 4);
+      const cnt = fl.rooms ? fl.rooms.length * 4 : Math.max(4, Math.ceil(fl.ids.length / 4) * 4);
       DESKS.slice(f * PER_FLOOR, f * PER_FLOOR + cnt).forEach((d) => list.push({ z: d[1] * T + 21, f: () => theme.drawDesk(cF, d, byDesk.get(d)) }));
     });
     else {

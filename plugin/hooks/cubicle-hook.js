@@ -59,6 +59,7 @@ const STALE_MS = 12 * 60 * 60 * 1000; // drop sessions with no event for 12 h
 // card to the ticket they work on, through the environment Claude Code inherits:
 //   CUBICLE_NAME      character name instead of the directory name ("ncu-pch #42")
 //   CUBICLE_ROLE      card role instead of the runtime label ("Issue worker")
+//   CUBICLE_DEPARTMENT  the department: in building mode each one gets its own room on the project's floor
 //   CUBICLE_TASK_ID / CUBICLE_TASK_URL / CUBICLE_TASK
 //                     ticket id, link and title; the bubble keeps showing the current tool,
 //                     the card links to the ticket, and the title shows while idle
@@ -71,7 +72,7 @@ const STALE_MS = 12 * 60 * 60 * 1000; // drop sessions with no event for 12 h
 //                     run with the same name or the 12 h stale limit; subagents still leave
 function identity(env) {
   const s = (k) => String(env[k] || '').trim();
-  const id = { name: s('CUBICLE_NAME'), role: s('CUBICLE_ROLE'), title: s('CUBICLE_TASK'), taskId: s('CUBICLE_TASK_ID'), url: s('CUBICLE_TASK_URL') };
+  const id = { department: s('CUBICLE_DEPARTMENT'), name: s('CUBICLE_NAME'), role: s('CUBICLE_ROLE'), title: s('CUBICLE_TASK'), taskId: s('CUBICLE_TASK_ID'), url: s('CUBICLE_TASK_URL') };
   id.linger = /^(1|true|yes)$/i.test(s('CUBICLE_LINGER'));
   id.ticket = !!(id.taskId || id.url || id.title);
   const mainId = s('CUBICLE_MAIN_TASK_ID'), mainTitle = s('CUBICLE_MAIN_TASK');
@@ -393,7 +394,8 @@ function apply(feed, ev, runtime = 'claude', env = {}) {
       return feed; // SubagentStart/SubagentStop without an agent_id etc.: nothing to draw
   }
   a.updated = now;
-  if (ev.cwd && !a.project) a.project = path.basename(ev.cwd);     // the floor of the building (see the office's building mode)
+  if (ev.cwd && !a.project) a.project = path.basename(ev.cwd);
+  if (idn.department) a.department = idn.department.slice(0, 40);     // the floor of the building (see the office's building mode)
   if (idn.main) a.main = idn.main;
   if (!Object.hasOwn(a, 'completedAt')) a.completedAt = null;
   if (!agents.includes(a)) agents.push(a);

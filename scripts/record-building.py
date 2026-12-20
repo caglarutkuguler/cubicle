@@ -18,25 +18,29 @@ WARMUP, LENGTH = 10.5, 22.0
 os.makedirs(OUT, exist_ok=True)
 
 def state(t):
-    a = [
-        ('ceo', 'CEO', 'web-app', 'running', {'id': 'WEB-12', 'title': 'Plan the release'}),
-        ('web', 'WebDev', 'web-app', 'running', 'Edit checkout.tsx'),
-        ('be', 'Backend', 'api', 'running', 'Bash: npm test'),
-        ('qa', 'QA', 'api', 'idle', None),
-        ('doc', 'Writer', 'docs', 'running', 'Edit guide.md'),
+    a = [  # id, name, project, department, status, task
+        ('ceo', 'CEO', 'web-app', 'Management', 'running', {'id': 'WEB-12', 'title': 'Plan the release'}),
+        ('web', 'WebDev', 'web-app', 'Engineering', 'running', 'Edit checkout.tsx'),
+        ('des', 'Designer', 'web-app', 'Engineering', 'running', 'Edit hero.fig'),
+        ('be', 'Backend', 'api', 'Engineering', 'running', 'Bash: npm test'),
+        ('qa', 'QA', 'api', 'Quality', 'idle', None),
+        ('doc', 'Writer', 'docs', 'Content', 'running', 'Edit guide.md'),
     ]
-    if t >= 12: a.append(('rev', 'Reviewer', 'api', 'running', 'Read pull request'))       # arrives by the lift
-    if t >= 12: a = [x for x in a if x[0] != 'doc']                                        # leaves by it, a few seconds later
-    if t >= 20: a = [(i, n, p, 'waiting', 'Allow: git push to main?') if i == 'web' else (i, n, p, s, k) for i, n, p, s, k in a]
-    if t >= 24: a = [(i, n, p, 'error', None) if i == 'be' else (i, n, p, s, k) for i, n, p, s, k in a]
+    if t >= 12: a.append(('rev', 'Reviewer', 'api', 'Engineering', 'running', 'Read pull request'))   # arrives by the lift
+    if t >= 12: a = [x for x in a if x[0] != 'doc']                                                  # leaves by it, a few seconds later
+    if t >= 20: a = [x[:4] + ('waiting', 'Allow: git push to main?') if x[0] == 'web' else x for x in a]
+    if t >= 24: a = [x[:4] + ('error', None) if x[0] == 'be' else x for x in a]
     agents = []
-    for i, (aid, name, proj, st, task) in enumerate(a):
-        d = {'id': aid, 'name': name, 'role': proj, 'project': proj, 'status': st, 'since': i}
+    for i, (aid, name, proj, dept, st, task) in enumerate(a):
+        d = {'id': aid, 'name': name, 'role': dept, 'project': proj, 'department': dept, 'status': st, 'since': i}
         if task: d['task'] = task
         if st == 'error': d['error'] = 'Tests failed: 3 of 41'
         agents.append(d)
     return {'company': 'Acme Labs', 'agents': agents}
 
+HANDOVER = ("() => { const d = window.CubicleDebug, now = performance.now() / 1000, all = [...d.sprites.values()];"
+            " const a = all.find(s => s.name === 'WebDev'), b = all.find(s => s.name === 'Designer'); if (!a || !b) return false;"
+            " const dy = a.desk[1] - a.desk.base[1]; a.meetUntil = b.meetUntil = now + 9; a.meetSpot = [20.4, 11.3 + dy]; b.meetSpot = [22.4, 11.3 + dy]; return true; }")
 vt = 0.0
 def on_feed(route):
     route.fulfill(status=200, content_type='application/json', body=json.dumps(state((int(vt * 1000) // 4000) * 4)))
@@ -52,12 +56,16 @@ with sync_playwright() as p:
     page.goto(f'{BASE}/?lang=en&layout=side&building=on&debug&theme={THEME}')
     page.wait_for_timeout(500)
     total, first, n = int((WARMUP + LENGTH) * 1000 / STEP), int(WARMUP * 1000 / STEP), 0
+    done = set()
     for i in range(total):
         before = vt
         vt = (i + 1) * STEP / 1000
         page.clock.run_for(STEP)
         if int(before * 1000) // 4000 != int(vt * 1000) // 4000:
             page.wait_for_timeout(80); page.clock.run_for(0)
+        # a hand-over: two agents of one floor walk to its meeting room
+        if 'handover' not in done and vt >= 13.0 and page.evaluate(HANDOVER) is not False:
+            done.add('handover')
         if i >= first:
             page.screenshot(path=f'{OUT}/f{n:04d}.png'); n += 1
     print('frames', n)
