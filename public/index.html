@@ -3823,6 +3823,7 @@
     block(CW - 48, 30, H0 * 0.66, day ? '#8794ae' : '#222840'); block(CW - 22, 22, H0 * 0.48, day ? '#9aa6bd' : '#1b2033');
     rect('#1a1d29', BX - 3, SKY - 5, 3, gy0 - SKY + 5); rect('#1a1d29', CW - BX, SKY - 5, 3, gy0 - SKY + 5);     // the building's own edges
     rect('#262a38', BX - 3, SKY - 5, BASE_CW + SHAFT + 6, 5);                                           // the roof edge
+    for (let f = 0; f < FLOORS.length; f++) { const y = floorY(f); rect('#343a50', BX - 6, y, 6, 5); rect('#7c85a3', BX - 6, y, 6, 1); rect('#343a50', BX + BASE_CW + SHAFT, y, 6, 5); rect('#7c85a3', BX + BASE_CW + SHAFT, y, 6, 1); }     // the slabs stick out of the façade
     if (officeName) {
       g.save(); g.font = 'bold 9px sans-serif'; g.textBaseline = 'middle';
       const txt = String(officeName).slice(0, 28), w = Math.ceil(g.measureText(txt).width) + 10;
@@ -3881,6 +3882,12 @@
       });
       g.restore();
     }
+    // the floor slab: a solid concrete band with a shadow under it, so one floor ends and the next begins, and the floor's number by the lift
+    const sw = BASE_CW + SHAFT;
+    rect('#343a50', 0, 0, sw, 5); rect('#7c85a3', 0, 0, sw, 1); rect('#262b3d', 0, 4, sw, 1);
+    g.save(); g.globalAlpha = 0.28; rect('#000000', 0, 5, sw, 3); g.restore();
+    g.save(); g.font = 'bold 8px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#c9d3f5';
+    g.fillText(String(f + 1), BASE_CW + SHAFT / 2, 17); g.restore();
     // the meeting room, in the lower right of the lounge: glass walls, a door, a table and a board
     g.save(); g.globalAlpha = 0.22; rect('#8fb4ff', MR.x + 3, MR.y + 3, BASE_CW - MR.x - 3, FH - MR.y - 3); g.restore();
     rect('#59627a', MR.x, MR.y, BASE_CW - MR.x, 3); rect('#8d96ab', MR.x, MR.y, BASE_CW - MR.x, 1);
