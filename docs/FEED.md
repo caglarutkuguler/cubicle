@@ -37,6 +37,7 @@ A bare array of agents is accepted too.
 | `parent` | no | The `id` of the agent that started this one (a subagent). When it appears, an envelope flies from the parent's desk to it. |
 | `recent` | no | The last steps, oldest first: `[[startedAtMs, "Bash: npm test", durationMs], ...]` (duration optional while a step runs). Shown as "Last steps" on the card; at most 10 are kept, and `--redact` cuts each to the tool name. |
 | `since` | no | Creation timestamp (any sortable value). Decides desk order; defaults to array order. |
+| `project` | no | Name of the project the agent works in. With `?building=on` (experimental) every project gets its own floor of a building, with a lift; subagents follow their parent. The Claude Code hook sets it to the session folder's name. |
 | `company` | no | Top-level; shown in the header. |
 
 ## Status → behaviour

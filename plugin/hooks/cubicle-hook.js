@@ -393,6 +393,7 @@ function apply(feed, ev, runtime = 'claude', env = {}) {
       return feed; // SubagentStart/SubagentStop without an agent_id etc.: nothing to draw
   }
   a.updated = now;
+  if (ev.cwd && !a.project) a.project = path.basename(ev.cwd);     // the floor of the building (see the office's building mode)
   if (idn.main) a.main = idn.main;
   if (!Object.hasOwn(a, 'completedAt')) a.completedAt = null;
   if (!agents.includes(a)) agents.push(a);
